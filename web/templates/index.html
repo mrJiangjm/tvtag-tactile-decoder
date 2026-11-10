@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactile Tag Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header><span class="eyebrow">VISUAL + TACTILE FABRICATION</span><h1>Tactile Tag Generator</h1>
+      <p>Create matching dot patterns and two printable parts: a white base and black ArUco inserts.</p></header>
+    <form id="tag-form">
+      <fieldset><legend>Pattern and dimensions</legend>
+        <div class="grid">
+          <label>Physical encoding<select name="encoding" id="encoding">
+            <option value="legacy" {% if defaults.encoding == 'legacy' %}selected{% endif %}>Existing tag · 4 × 4 decoding</option>
+            <option value="tvtag" {% if defaults.encoding == 'tvtag' %}selected{% endif %}>Paper example · 3 × 3 decoding</option>
+          </select></label>
+          <label>ArUco marker ID<input name="marker_id" type="number" min="0" max="99" step="1" value="{{ defaults.marker_id }}" required><small>5 × 5 dictionary, IDs 0–99.</small></label>
+          <label>Coding-region side (mm)<input name="tape_size" id="tape-size" type="number" min="10" max="60" step="0.1" value="{{ defaults.tape_size }}" required><small>Must equal 10 × tactile grid spacing.</small></label>
+          <label>Tactile grid spacing (mm)<input name="grid_size" id="grid-size" type="number" min="1" max="6" step="0.1" value="{{ defaults.grid_size }}" required><small>The tag contains 10 × 10 dots.</small></label>
+          <label>Outer white margin (mm)<input name="margin_mm" type="number" min="0.5" max="10" step="0.1" value="{{ defaults.margin_mm }}" required><small>Added outside the ArUco black border, per side.</small></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Print geometry</legend><div class="grid">
+        <label>Base thickness (mm)<input name="base_th" type="number" min="0.4" max="6" step="0.1" value="{{ defaults.base_th }}" required></label>
+        <label>Relief / insert thickness (mm)<input name="raise_h" type="number" min="0.4" max="6" step="0.1" value="{{ defaults.raise_h }}" required></label>
+        <label>Dot radius (mm)<input name="dot_r_mm" type="number" min="0.1" step="0.01" value="{{ defaults.dot_r_mm }}" required></label>
+        <label>Dot cylinder height (mm)<input name="dot_h_mm" type="number" min="0.1" max="3" step="0.1" value="{{ defaults.dot_h_mm }}" required><small>A hemispherical cap adds the dot radius.</small></label>
+        <label>Insert clearance (mm)<input name="clearance_mm" type="number" min="0" max="0.5" step="0.01" value="{{ defaults.clearance_mm }}" required><small>Rounded to the mesh voxel size.</small></label>
+        <label>Mesh resolution (pixels/grid)<input name="grid_width" type="number" min="12" max="48" step="1" value="{{ defaults.grid_width }}" required><small>Higher values give finer meshes and larger files. This is not the camera grid spacing.</small></label>
+      </div></fieldset>
+      <p class="note" id="compatibility">Use the encoding that matches your decoder. Changing the encoding requires a matching physical tag.</p>
+      <button id="generate" type="submit">Generate tag files</button>
+    </form>
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2 id="result-title"></h2><p id="result-message"></p>
+      <div id="downloads" class="downloads"></div>
+      <img id="preview" alt="ArUco marker with tactile dot locations" hidden>
+    </section>
+    <footer>STL units are millimeters. Both parts share assembly coordinates. Verify dimensions and fit in your slicer before printing.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+include README.md LICENSE NOTICE config.yaml environment.yml main.py
+recursive-include tactile_decoder/weights *.pt
+prune diagnostics
+recursive-include web *.py *.yaml *.html *.css *.js *.md *.txt
+prune web/generated
+include tactile_decoder/microdots/LICENSE

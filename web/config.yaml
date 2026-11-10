@@ -1,0 +1,21 @@
+# Generator settings are separate from the live decoder's config.yaml.
+# Restart the Web server after editing this file.
+server:
+  host: 127.0.0.1
+  port: 5001
+  output_dir: generated        # Relative to this YAML file
+  retention_hours: 24          # Remove completed jobs older than this on generation
+
+# Values shown in the browser form. Geometry uses millimeters.
+defaults:
+  encoding: legacy             # Existing 4x4 code; tvtag selects the paper-example 3x3 code
+  tape_size: 30.0              # Coding-region side; must equal 10 * grid_size
+  grid_size: 3.0               # Physical tactile lattice spacing
+  marker_id: 23                # DICT_5X5_100 marker ID, 0..99
+  margin_mm: 3.0               # Outer white margin, per side
+  base_th: 3.0                 # Continuous white base thickness
+  raise_h: 3.0                 # White relief height / black insert thickness
+  dot_r_mm: 0.5                # Radius of cylindrical dots and hemispherical caps
+  dot_h_mm: 1.0                # Cylinder height; the cap adds dot_r_mm
+  clearance_mm: 0.15           # Black insert erosion; actual clearance is voxel-quantized
+  grid_width: 24               # Meshing pixels per grid unit; NOT the camera grid_width

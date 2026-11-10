@@ -1,0 +1,32 @@
+# Edit this file and restart main.py to apply changes.
+# Explicit command-line arguments override these settings.
+# These defaults were tuned for the current sensor and existing physical tag.
+
+# Camera and compute device
+camera: null                 # null: discover GelSight automatically; otherwise /dev/videoN index
+camera_name: GelSight         # Name substring used during automatic discovery
+weights: null                # null: bundled nnmini.pt; otherwise a model path
+device: cpu                  # cpu or cuda
+
+# Localization and physical pattern
+encoding: legacy             # legacy: existing 4x4 code; tvtag: paper-example 3x3 code
+sns: null                    # tvtag only: null for the example, or a list of phase increments
+
+# Geometry and contour filtering
+manual: true                 # true: fixed pixel spacing; false: estimate spacing automatically
+grid_size: 3.0               # mm per lattice unit; must match the physical tag
+grid_width: 38.2             # Pixels per lattice unit
+tolerance: 3.8               # Per-point lattice alignment tolerance, in pixels
+area_min: 10.0               # Minimum contour area, in pixels squared
+area_max: 600.0              # Maximum contour area, in pixels squared
+
+# Image processing
+ring_confidence: 0.70         # Correlation threshold (0, 1]; lower values admit weaker matches
+depth_scale: 20.0             # Multiply reconstructed depth before clipping to uint8
+baseline_frames: 50          # Untouched frames collected at startup or after reset
+
+
+# Temporal acceleration: paper method only
+temporal_search: true         # Try nearby angles first; fall back on failure in the same frame
+tracking_angle_range: 3.0     # Local angle radius in degrees, modulo 90 degrees
+tracking_full_interval: 30    # Run full search at least every N successful frames; 1 disables shortcut

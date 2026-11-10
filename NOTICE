@@ -1,0 +1,32 @@
+Tactile Decoder: source provenance
+
+Camera acquisition, depth reconstruction, legacy point processing, and legacy
+codec primitives were extracted or adapted from the new/ working directory of
+jiangjiaming1/gsrobotics. The source working tree contained local modifications;
+this package does not identify those contents as a published upstream release.
+
+The bundled microdots modules derive from the py-microdots implementation
+included in that source tree. The source AnotoCodec documentation attributes
+"py-microdots and the Anoto Codec" to Christoph Heindl (2022). Its MIT
+license and copyright notice are included in tactile_decoder/microdots/LICENSE.
+Source: https://github.com/cheind/py-microdots
+
+The periodic lattice-alignment implementation follows the user-provided
+manuscript "TVtag: VisuoTactile Marker for High-accuracy Pose Estimation for
+Robotic Manipulation". Circular-feature recovery and temporal-search shortcuts
+are practical implementation additions, not a claim of official equivalence.
+
+The bundled nnmini.pt checkpoint was copied from new/weights/nnmini.pt in the
+same source tree. Its SHA-256 matches the GelSight SDK model at
+https://github.com/gelsightinc/gsrobotics/blob/main/models/nnmini.pt
+(091bb7ee7ac259d8f77e80ca61c0370c09af6a4659bc9a4222474d4eca0bd65e).
+No new ownership or independent relicensing is asserted.
+
+LICENSE retains the GNU General Public License version 3 text provided by the
+source repository. Existing provenance and third-party attribution are retained.
+
+The optional web/ generator adapts the voxel/marching-cubes fabrication approach
+from the local jiangjiaming1/web working tree, specifically fab2.py. That working
+tree also contained local changes and did not supply a separate LICENSE file.
+Shared tactile codewords are taken from this package's existing codec modules;
+no independent third-party licensing rights are asserted for the Web source.

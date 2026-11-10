@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tactile-decoder"
+version = "0.1.0"
+description = "Core tactile dot-pattern position and orientation decoder"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "opencv-python>=4.8", "scipy>=1.10", "PyYAML>=6.0"]
+
+[tool.setuptools.packages.find]
+include = ["tactile_decoder*", "web*"]
+namespaces = false
+
+[project.optional-dependencies]
+live = ["torch>=2.2"]
+web = ["Flask>=3,<4", "trimesh>=4.4,<5", "scikit-image>=0.22,<1"]
+
+[project.scripts]
+tactile-live = "tactile_decoder.live:main"
+tag-generator = "web.app:main"
+
+[tool.setuptools.package-data]
+tactile_decoder = ["weights/*.pt", "microdots/LICENSE"]
+web = ["config.yaml", "templates/*.html", "static/*.css", "static/*.js"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
